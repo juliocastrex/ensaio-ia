@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Do Zero aos R$ 3.000 com IA — Minicurso Ensaio Fotográfico</title>
+<meta name="description" content="Minicurso de 5 aulas: do zero aos R$ 3.000 em 30 dias prestando serviços de ensaios fotográficos profissionais ultrarealistas com IA." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --petrol-950: #03171c;
+    --petrol-900: #061f27;
+    --petrol-800: #0a2e38;
+    --petrol-700: #0f3d4a;
+    --petrol-600: #155160;
+    --petrol-500: #1a6c7d;
+    --petrol-400: #2c8a9c;
+    --petrol-300: #5fb3c2;
+    --petrol-200: #9bd3dc;
+    --accent: #f4c873;
+    --accent-2: #ff9a6b;
+    --ink: #e9f3f5;
+    --ink-dim: #a9c3c8;
+    --glass: rgba(255,255,255,0.04);
+    --glass-2: rgba(255,255,255,0.07);
+    --border: rgba(155, 211, 220, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--petrol-950);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: 'Sora', sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+
+  /* === Background gradient mesh === */
+  .bg-mesh {
+    position: fixed; inset: 0; z-index: -2;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 0%, rgba(44,138,156,0.35), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 80% 30%, rgba(15,61,74,0.6), transparent 60%),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgba(244,200,115,0.08), transparent 60%),
+      linear-gradient(180deg, #03171c 0%, #061f27 50%, #03171c 100%);
+  }
+  .bg-grain {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.06;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* === Floating orbs === */
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; pointer-events: none;
+    animation: float 18s ease-in-out infinite;
+  }
+  .orb.a { width: 480px; height: 480px; background: radial-gradient(circle, #2c8a9c, transparent 70%); top: -100px; left: -150px; opacity: 0.4; }
+  .orb.b { width: 600px; height: 600px; background: radial-gradient(circle, #155160, transparent 70%); top: 40%; right: -200px; opacity: 0.35; animation-delay: -6s; }
+  .orb.c { width: 380px; height: 380px; background: radial-gradient(circle, #f4c873, transparent 70%); bottom: -100px; left: 30%; opacity: 0.12; animation-delay: -12s; }
+  @keyframes float {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.05); }
+    66% { transform: translate(-30px, 40px) scale(0.95); }
+  }
+
+  /* === Container === */
+  .container { width: min(1200px, 92%); margin: 0 auto; }
+
+  /* === Header / Nav === */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(14px); background: rgba(3,23,28,0.6);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s ease;
+  }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; color: var(--ink); }
+  .logo-mark {
+    width: 46px; height: 46px; position: relative;
+    animation: logoIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+    filter: drop-shadow(0 6px 18px rgba(95,179,194,0.45));
+  }
+  @keyframes logoIn {
+    from { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  .logo-mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text small { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; color: var(--petrol-300); text-transform: uppercase; margin-bottom: 4px; }
+
+  /* Hero logo (big version) */
+  .hero-logo {
+    width: min(380px, 80%); margin: 0 auto;
+    position: relative; display: block;
+    animation: heroLogoFloat 6s ease-in-out infinite;
+    filter: drop-shadow(0 30px 60px rgba(44,138,156,0.45));
+  }
+  .hero-logo::after {
+    content: ''; position: absolute; inset: -40px;
+    background: radial-gradient(circle, rgba(95,179,194,0.35), transparent 65%);
+    z-index: -1; animation: glowPulse 4s ease-in-out infinite;
+  }
+  @keyframes heroLogoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { color: var(--ink-dim); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 14px;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    color: var(--petrol-950);
+    box-shadow: 0 8px 30px rgba(244,200,115,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(244,200,115,0.4); }
+  .btn-ghost { background: var(--glass); color: var(--ink); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--glass-2); }
+
+  /* === Hero === */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 140px 0 80px;
+    background: var(--petrol-950);
+  }
+  #sobre { padding-top: 40px; }
+
+  .hero-photo {
+    position: absolute; top: 0; right: 0; z-index: 0;
+    height: 100%; width: 62%;
+    object-fit: cover; object-position: 50% 28%;
+    animation: heroZoom 22s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(90deg,
+        var(--petrol-950) 0%,
+        var(--petrol-950) 30%,
+        rgba(3,23,28,0.92) 44%,
+        rgba(3,23,28,0.6) 56%,
+        rgba(3,23,28,0.25) 70%,
+        rgba(3,23,28,0) 88%),
+      linear-gradient(180deg, rgba(3,23,28,0.55) 0%, transparent 22%, transparent 62%, var(--petrol-950) 100%);
+  }
+  .hero-logo-corner {
+    position: absolute; top: 110px; right: 5%; z-index: 3;
+    width: 220px; height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+    animation: heroLogoFloat 6s ease-in-out infinite;
+  }
+
+  .hero .container { position: relative; z-index: 2; }
+  .hero-inner { display: block; max-width: 620px; }
+  .hero-mobile-img { display: none; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 500; color: var(--petrol-200);
+    letter-spacing: 0.05em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
+
+  .hero h1 {
+    font-size: clamp(36px, 5.5vw, 68px);
+    font-weight: 800;
+    margin-bottom: 24px;
+    background: linear-gradient(180deg, #fff 0%, #9bd3dc 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative; display: inline-block;
+  }
+  .hero p.lead { font-size: 18px; color: var(--ink-dim); margin-bottom: 32px; max-width: 560px; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-meta { display: flex; gap: 28px; margin-top: 40px; flex-wrap: wrap; }
+  .hero-meta div { display: flex; flex-direction: column; }
+  .hero-meta strong { font-family: 'Sora', sans-serif; font-size: 24px; color: var(--ink); }
+  .hero-meta span { font-size: 12px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Hero visual */
+  .hero-visual { position: relative; height: 480px; }
+  .card-stack { position: absolute; inset: 0; }
+  .float-card {
+    position: absolute; border-radius: 20px;
+    background: linear-gradient(160deg, rgba(44,138,156,0.22), rgba(10,46,56,0.6));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    padding: 18px; box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    animation: cardFloat 8s ease-in-out infinite;
+  }
+  .float-card.c1 { top: 40px; left: 0; width: 230px; animation-delay: 0s; }
+  .float-card.c2 { top: 0; right: 20px; width: 260px; animation-delay: -2.5s; }
+  .float-card.c3 { bottom: 30px; left: 60px; width: 270px; animation-delay: -5s; }
+  @keyframes cardFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-18px) rotate(1deg); }
+  }
+  .float-card .thumb {
+    width: 100%; aspect-ratio: 4 / 5; border-radius: 12px;
+    background: linear-gradient(135deg, #155160, #2c8a9c);
+    position: relative; overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .float-card .thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(244,200,115,0.2), transparent 50%);
+  }
+  .float-card .thumb::after {
+    content: ''; position: absolute; bottom: 10px; left: 10px; right: 10px; height: 4px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    border-radius: 2px;
+  }
+  .float-card .meta { display: flex; align-items: center; gap: 8px; }
+  .float-card .meta .ico { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; color: #061f27; font-weight: 800; font-size: 12px; }
+  .float-card .meta small { font-size: 11px; color: var(--ink-dim); }
+  .float-card .meta strong { display: block; font-size: 13px; color: var(--ink); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* === Section divider === */
+  .section-divider {
+    position: relative; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 20%, var(--petrol-400) 50%, var(--border) 80%, transparent);
+    margin: 0 auto;
+  }
+  .section-divider::before {
+    content: ''; position: absolute; left: 50%; top: 50%;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 16px 2px rgba(244,200,115,0.6);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .section-divider::after {
+    content: ''; position: absolute; left: 50%; top: 50%;
+    width: 220px; height: 1px; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(244,200,115,0.25), transparent 70%);
+  }
+
+  /* === Section style === */
+  section { padding: 100px 0; position: relative; }
+  .section-head { text-align: center; margin-bottom: 60px; }
+  .section-head .badge { margin-bottom: 16px; }
+  .section-head h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 700; margin-bottom: 14px; }
+  .section-head p { color: var(--ink-dim); max-width: 640px; margin: 0 auto; font-size: 17px; }
+
+  /* === About cards === */
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 50px; }
+  .about-card {
+    background: linear-gradient(160deg, var(--glass-2), var(--glass));
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 28px;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  }
+  .about-card:hover { transform: translateY(-6px); border-color: var(--petrol-300); background: linear-gradient(160deg, rgba(44,138,156,0.12), rgba(15,61,74,0.4)); }
+  .about-card .icon-box {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--petrol-500), var(--petrol-700));
+    border: 1px solid var(--border); margin-bottom: 18px;
+    color: var(--accent);
+  }
+  .about-card h3 { font-size: 19px; margin-bottom: 8px; }
+  .about-card p { color: var(--ink-dim); font-size: 14px; }
+
+  /* === Lessons === */
+  .lessons { display: flex; flex-direction: column; gap: 28px; }
+  .lesson {
+    display: flex; flex-direction: column; gap: 32px;
+    background: linear-gradient(160deg, var(--glass-2), var(--glass));
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 36px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s ease;
+  }
+  .lesson-body { display: flex; flex-direction: column; min-width: 0; max-width: 780px; margin: 0 auto; width: 100%; }
+  .lesson .video-wrap { max-width: 880px; margin: 0 auto; width: 100%; }
+  .lesson:hover { border-color: var(--petrol-300); }
+  .lesson::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .lesson:hover::before { opacity: 1; }
+
+  .lesson-number {
+    position: absolute; top: 20px; right: 30px;
+    font-family: 'Sora', sans-serif; font-weight: 800;
+    font-size: 90px; line-height: 1;
+    background: linear-gradient(180deg, rgba(244,200,115,0.18), rgba(244,200,115,0.02));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    pointer-events: none;
+  }
+
+  .video-wrap {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+    border-radius: 20px; background: #000;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+  }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .lesson-body h3 { font-size: 24px; margin-bottom: 10px; }
+  .lesson-tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .lesson-description { color: var(--ink-dim); font-size: 14.5px; margin-bottom: 18px; }
+  .lesson-description p { margin-bottom: 8px; }
+  .lesson-description strong { color: var(--ink); font-weight: 600; }
+  .lesson-description ul { list-style: none; padding: 0; margin: 10px 0; }
+  .lesson-description li { padding-left: 22px; position: relative; margin-bottom: 6px; }
+  .lesson-description li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
+  }
+
+  .materials {
+    background: rgba(3,23,28,0.5); border: 1px dashed var(--border);
+    border-radius: 14px; padding: 18px;
+  }
+  .materials h4 {
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--petrol-300); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .materials h4::before { content: ''; width: 18px; height: 1px; background: var(--petrol-300); }
+  .materials ul { list-style: none; padding: 0; }
+  .materials li { margin-bottom: 8px; }
+  .materials a {
+    color: var(--ink); text-decoration: none; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 10px; border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .materials a:hover { background: var(--glass-2); color: var(--accent); }
+  .materials a::before { content: '↗'; opacity: 0.6; }
+  .materials .empty { color: var(--ink-dim); font-size: 13px; font-style: italic; }
+
+  /* === CTA === */
+  .cta-block {
+    text-align: center; padding: 70px 40px; border-radius: 28px;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 0%, rgba(244,200,115,0.18), transparent 60%),
+      linear-gradient(160deg, rgba(44,138,156,0.18), rgba(15,61,74,0.4));
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .cta-block h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 14px; }
+  .cta-block p { color: var(--ink-dim); margin-bottom: 28px; font-size: 17px; max-width: 620px; margin-left: auto; margin-right: auto; }
+
+  .ig-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--petrol-200);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .ig-badge svg { width: 15px; height: 15px; }
+  .btn-ig svg { width: 18px; height: 18px; }
+  .ig-handle {
+    margin-top: 18px; font-family: 'Sora', sans-serif;
+    font-size: 15px; font-weight: 600; color: var(--petrol-200);
+    letter-spacing: 0.04em;
+  }
+  .cta-block .ig-glow {
+    position: absolute; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,200,115,0.22), transparent 70%);
+    bottom: -160px; left: 50%; transform: translateX(-50%);
+    pointer-events: none; animation: glowPulse 5s ease-in-out infinite;
+  }
+
+  /* === Footer === */
+  footer { padding: 50px 0 40px; border-top: 1px solid var(--border); margin-top: 60px; }
+  .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .foot-inner small { color: var(--ink-dim); font-size: 13px; }
+
+  /* === Rich lesson description (pv-*) === */
+  .pv-desc { font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.7; color: var(--ink-dim); }
+  .pv-desc .pv-kicker { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px; }
+  .pv-desc .pv-h2 { font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 0 0 10px; line-height: 1.25; letter-spacing: -0.01em; }
+  .pv-desc .pv-rule { width: 40px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 2px; margin-bottom: 18px; }
+  .pv-desc .pv-p { margin: 0 0 12px; color: var(--ink-dim); font-size: 14.5px; }
+  .pv-desc .pv-p strong { color: var(--ink); font-weight: 600; }
+  .pv-desc .pv-divider { width: 100%; height: 1px; background: var(--border); margin: 22px 0; }
+
+  /* Steps */
+  .pv-desc .pv-steps { list-style: none; margin: 16px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .pv-desc .pv-steps li {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--glass); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: var(--ink);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .pv-desc .pv-steps li::before { content: none; }
+  .pv-desc .pv-steps li:hover { border-color: var(--petrol-300); transform: translateX(3px); }
+  .pv-desc .pv-steps li .pv-num { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; min-width: 22px; }
+
+  /* Plain bullet list (aulas 1 & 2) */
+  .pv-desc .pv-list-plain { list-style: none; margin: 12px 0 18px; padding: 0; }
+  .pv-desc .pv-list-plain li { padding-left: 22px; position: relative; margin-bottom: 8px; color: var(--ink); font-size: 14px; }
+  .pv-desc .pv-list-plain li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* Password card */
+  .pv-desc .pv-pass-card {
+    background: linear-gradient(135deg, rgba(244,200,115,0.08), rgba(255,154,107,0.04));
+    border: 1px solid rgba(244,200,115,0.3);
+    border-radius: 14px; padding: 16px 18px; margin: 20px 0;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    box-shadow: 0 8px 30px rgba(244,200,115,0.08);
+  }
+  .pv-desc .pv-pass-left { display: flex; flex-direction: column; gap: 4px; }
+  .pv-desc .pv-pass-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .pv-desc .pv-pass-sublabel { font-size: 12px; color: var(--ink-dim); }
+  .pv-desc .pv-pass-value { font-family: 'Courier New', monospace; font-size: 22px; font-weight: 700; color: var(--accent); letter-spacing: 0.12em; }
+  .pv-desc .pv-pass-copy {
+    background: rgba(244,200,115,0.12); border: 1px solid rgba(244,200,115,0.35);
+    border-radius: 8px; padding: 8px 14px; cursor: pointer;
+    font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap;
+    transition: background 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .pv-desc .pv-pass-copy:hover { background: rgba(244,200,115,0.22); }
+  .pv-desc .pv-pass-copy.copied { background: rgba(244,200,115,0.3); }
+
+  /* Tool cards */
+  .pv-desc .pv-tools { display: flex; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
+  .pv-desc .pv-tool {
+    flex: 1; min-width: 200px;
+    background: var(--glass); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; text-decoration: none; display: block;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  }
+  .pv-desc .pv-tool:hover { transform: translateY(-3px); background: var(--glass-2); }
+  .pv-desc .pv-tool.lime:hover { border-color: rgba(244,200,115,0.4); }
+  .pv-desc .pv-tool.pink:hover { border-color: var(--petrol-300); }
+  .pv-desc .pv-tool-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 6px; }
+  .pv-desc .pv-tool.lime .pv-tool-tag { color: var(--accent); }
+  .pv-desc .pv-tool.pink .pv-tool-tag { color: var(--petrol-300); }
+  .pv-desc .pv-tool-name { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+  .pv-desc .pv-tool-desc { font-size: 12.5px; color: var(--ink-dim); line-height: 1.5; margin-bottom: 12px; }
+  .pv-desc .pv-btn { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; padding: 6px 12px; border-radius: 6px; text-decoration: none; }
+  .pv-desc .pv-tool.lime .pv-btn { color: var(--accent); background: rgba(244,200,115,0.12); }
+  .pv-desc .pv-tool.pink .pv-btn { color: var(--petrol-300); background: rgba(95,179,194,0.12); }
+
+  /* Prompt box */
+  .pv-desc .pv-prompt-wrap { margin: 10px 0 16px; }
+  .pv-desc .pv-prompt-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--petrol-300); margin-bottom: 8px; }
+  .pv-desc .pv-prompt-box {
+    position: relative; background: rgba(95,179,194,0.06);
+    border: 1px solid rgba(95,179,194,0.22); border-radius: 12px;
+    padding: 16px 16px 48px 16px;
+  }
+  .pv-desc .pv-prompt-box p { font-size: 13px; color: var(--ink); line-height: 1.65; margin: 0; font-style: italic; }
+  .pv-desc .pv-copy-btn {
+    position: absolute; bottom: 10px; right: 10px;
+    background: var(--glass-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 12px; cursor: pointer;
+    font-size: 11px; color: var(--ink-dim); white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pv-desc .pv-copy-btn:hover { background: rgba(244,200,115,0.12); color: var(--accent); border-color: rgba(244,200,115,0.35); }
+  .pv-desc .pv-copy-btn.copied { color: var(--accent); border-color: rgba(244,200,115,0.4); background: rgba(244,200,115,0.16); }
+
+  /* Highlight box */
+  .pv-desc .pv-highlight {
+    background: rgba(95,179,194,0.07); border: 1px solid rgba(95,179,194,0.2);
+    border-left: 3px solid var(--petrol-300); border-radius: 10px;
+    padding: 14px 16px; margin: 16px 0;
+  }
+  .pv-desc .pv-highlight-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--petrol-300); margin-bottom: 6px; }
+  .pv-desc .pv-highlight p { font-size: 13.5px; color: var(--ink-dim); margin: 0; }
+  .pv-desc .pv-highlight p strong { color: var(--ink); }
+
+  /* Tip box */
+  .pv-desc .pv-tip {
+    background: rgba(244,200,115,0.05); border: 1px solid rgba(244,200,115,0.2);
+    border-left: 3px solid var(--accent); border-radius: 10px;
+    padding: 14px 16px; margin-top: 14px;
+  }
+  .pv-desc .pv-tip-label { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .pv-desc .pv-tip p { font-size: 13.5px; color: var(--ink-dim); margin: 0; }
+
+  /* === Responsive === */
+  @media (max-width: 880px) {
+    .hero {
+      min-height: auto;
+      padding: 110px 0 0;
+      display: block;
+      background: var(--petrol-950);
+    }
+    .hero-photo, .hero-overlay { display: none; }
+    .hero .container { display: block; }
+    .hero-inner { max-width: 100%; }
+    .hero-mobile-img {
+      display: block;
+      width: 100%; height: auto;
+      margin-top: 36px;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+    }
+    .section-divider::after { width: 140px; }
+    .hero-logo-corner { width: 130px; top: 84px; right: 6%; }
+    .lesson { padding: 22px 18px; }
+    .lesson-number { font-size: 56px; right: 14px; top: 10px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="bg-grain"></div>
+<div class="orb a"></div>
+<div class="orb b"></div>
+<div class="orb c"></div>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">
+        <span class="logo-mark">
+          <img src="assets/logo.webp?v=2" alt="Ensaio Fotográfico com IA" />
+        </span>
+        <span class="logo-text">
+          <small>Minicurso</small>
+          <span>Do Zero aos R$ 3.000</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#aulas">Aulas</a>
+        <a href="#comecar">Começar</a>
+      </div>
+      <a href="#aulas" class="btn btn-primary">Acessar aulas</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <img src="assets/hero.png" alt="" class="hero-photo" />
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="reveal">
+        <span class="badge"><span class="dot"></span> Minicurso gratuito · 5 aulas</span>
+        <h1>Do Zero aos <span class="accent">R$ 3.000</span> com IA em 30 dias</h1>
+        <p class="lead">Aulas didáticas e direto ao ponto de como levantar um caixa de R$ 3.000 em 30 dias prestando serviços de <strong>ensaios fotográficos profissionais ultrarealistas</strong> com Inteligência Artificial.</p>
+        <div class="hero-cta">
+          <a href="#aulas" class="btn btn-primary">▶ Começar Aula 1</a>
+          <a href="#sobre" class="btn btn-ghost">Como funciona</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>5</strong><span>Aulas práticas</span></div>
+          <div><strong>30</strong><span>Dias cravados</span></div>
+          <div><strong>R$ 3K</strong><span>Meta de caixa</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img src="assets/hero-mobile.png" alt="" class="hero-mobile-img" />
+</section>
+
+<div class="container"><div class="section-divider"></div></div>
+
+<!-- ============== SOBRE ============== -->
+<section id="sobre">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="badge">Sobre o minicurso</span>
+      <h2>Um plano objetivo para os seus primeiros R$ 3.000</h2>
+      <p>Sem enrolação, sem teoria infinita. Aqui você aprende, no ritmo certo, como transformar a IA em uma operação real de ensaios fotográficos ultrarealistas que cabe na sua rotina e gera caixa em até 30 dias.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L15 9 L22 9 L16.5 13.5 L18.5 21 L12 17 L5.5 21 L7.5 13.5 L2 9 L9 9 Z"/></svg>
+        </div>
+        <h3>Direto ao ponto</h3>
+        <p>Aulas curtas, com cada passo em ordem de execução. Você termina cada vídeo já sabendo o que abrir, clicar e enviar.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14 L11 17 L16 9"/></svg>
+        </div>
+        <h3>Resultado ultrarealista</h3>
+        <p>Você aprende a configurar a IA para gerar ensaios que o cliente assume como reais — rosto, textura, luz e composição no nível profissional.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12 L8 17 L21 4"/><path d="M3 19 L8 24" opacity="0.5"/></svg>
+        </div>
+        <h3>Foco em caixa</h3>
+        <p>Toda aula está conectada a uma meta de receita. R$ 3.000 em 30 dias não é promessa, é a estrutura do plano que você vai executar.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20 L16 20"/><path d="M12 18 L12 20"/></svg>
+        </div>
+        <h3>100% online</h3>
+        <p>Sem câmera, sem estúdio, sem equipe. Você precisa de um computador, internet e disposição para seguir o plano por 30 dias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="section-divider"></div></div>
+
+<!-- ============== AULAS ============== -->
+<section id="aulas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="badge">As 5 aulas</span>
+      <h2>Sua jornada do zero ao primeiro caixa</h2>
+      <p>Assista na ordem. Cada aula entrega uma etapa concreta — e os materiais complementares estão logo abaixo do vídeo.</p>
+    </div>
+
+    <div class="lessons">
+
+      <!-- AULA 1 -->
+      <article class="lesson reveal">
+        <span class="lesson-number">01</span>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/fpWy6QcHrjI?rel=0&modestbranding=1&iv_load_policy=3&color=white" title="Aula 1 — Introdução" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="lesson-body">
+          <div class="pv-desc">
+            <div class="pv-kicker">Aula 01 · Introdução</div>
+            <div class="pv-h2">Introdução</div>
+            <div class="pv-rule"></div>
+
+            <p class="pv-p">Nessa introdução você vai entender exatamente o que vai aprender nas próximas aulas, como esse método funciona na prática e por que é possível <strong>recuperar o valor do seu investimento no curso em menos de 48 horas</strong> aplicando o que vou te ensinar aqui.</p>
+
+            <p class="pv-p">Não precisa de experiência, não precisa de câmera, não precisa de equipamento. Você só precisa de um <strong>celular</strong> e de seguir o passo a passo.</p>
+
+            <div class="pv-kicker" style="margin-top: 14px;">Nas próximas aulas você vai ver</div>
+            <ul class="pv-list-plain">
+              <li>Como funciona a estratégia por trás dos ensaios fotográficos com IA</li>
+              <li>Como criar os ensaios de forma profissional do zero</li>
+              <li>Como precificar e montar seu portfólio</li>
+              <li>Como transformar isso em dinheiro na prática</li>
+            </ul>
+
+            <div class="pv-tip">
+              <div class="pv-tip-label">Começa aqui</div>
+              <p>O resto você vai entendendo no caminho.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- AULA 2 -->
+      <article class="lesson reveal">
+        <span class="lesson-number">02</span>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/afpW2FGfQYM?rel=0&modestbranding=1&iv_load_policy=3&color=white" title="Aula 2 — Como funciona a estratégia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="lesson-body">
+          <div class="pv-desc">
+            <div class="pv-kicker">Aula 02 · Estratégia</div>
+            <div class="pv-h2">Como funciona a estratégia</div>
+            <div class="pv-rule"></div>
+
+            <p class="pv-p">Antes de sair gerando imagem por aí, você precisa entender o que está acontecendo <strong>por baixo do capô</strong>.</p>
+
+            <p class="pv-p">Nessa aula você vai entender como a estratégia funciona de verdade: <strong>por que as pessoas pagam</strong> por ensaios fotográficos feitos com IA, <strong>onde está a oportunidade</strong>, e qual é o caminho mais rápido pra você começar a receber por isso.</p>
+
+            <div class="pv-highlight">
+              <div class="pv-highlight-label">Importante</div>
+              <p>Isso aqui <strong>não é teoria</strong>. É o raciocínio que separa quem testa uma vez e desiste de quem vira referência no nicho e cobra mais caro.</p>
+            </div>
+
+            <p class="pv-p">Quando você entender a lógica por trás, cada próxima aula vai fazer muito mais sentido.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- AULA 3 -->
+      <article class="lesson reveal">
+        <span class="lesson-number">03</span>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/QH4yS5_fJGk?rel=0&modestbranding=1&iv_load_policy=3&color=white" title="Aula 3 — Criando os ensaios profissionais" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="lesson-body">
+          <div class="pv-desc">
+            <div class="pv-kicker">Aula 03 · Módulo Ensaios com IA</div>
+            <div class="pv-h2">Criando os ensaios profissionais</div>
+            <div class="pv-rule"></div>
+
+            <p class="pv-p">É aqui que a mágica acontece. Nessa aula você vai <strong>colocar a mão na massa</strong> e criar seus primeiros ensaios fotográficos com IA, do zero, usando apenas o celular e as ferramentas certas.</p>
+
+            <p class="pv-p">Vou te mostrar o processo completo: como coletar referências visuais no Pinterest, como usar o <strong>PhotoScript</strong> pra gerar o estilo certo nas suas fotos, e como sair dessa aula com imagens prontas para vender.</p>
+
+            <ul class="pv-steps">
+              <li><span class="pv-num">01</span> Tire fotos suas com fundo branco e boa iluminação natural</li>
+              <li><span class="pv-num">02</span> Colete referências de estilo no Pinterest</li>
+              <li><span class="pv-num">03</span> Use o PhotoScript pra gerar o código de estilo</li>
+              <li><span class="pv-num">04</span> Aplique nas suas fotos e repita até ter de 5 a 10 imagens prontas</li>
+            </ul>
+
+            <div class="pv-divider"></div>
+
+            <div class="pv-kicker">Ferramentas desta aula</div>
+
+            <div class="pv-tools">
+              <a class="pv-tool lime" href="https://chatgpt.com/g/g-69fe323a00608191a82ce7ecf3849d5b-photoscript" target="_blank" rel="noopener">
+                <div class="pv-tool-tag">Agente de IA</div>
+                <div class="pv-tool-name">PhotoScript</div>
+                <div class="pv-tool-desc">O agente que cria o código de estilo pra você replicar qualquer ensaio.</div>
+                <span class="pv-btn">Acessar →</span>
+              </a>
+              <a class="pv-tool pink" href="https://br.pinterest.com/" target="_blank" rel="noopener">
+                <div class="pv-tool-tag">Referências</div>
+                <div class="pv-tool-name">Pinterest</div>
+                <div class="pv-tool-desc">Onde você busca os estilos de ensaio que vai recriar com IA.</div>
+                <span class="pv-btn">Acessar →</span>
+              </a>
+            </div>
+
+            <div class="pv-pass-card">
+              <div class="pv-pass-left">
+                <div class="pv-pass-label">Senha de acesso · PhotoScript</div>
+                <div class="pv-pass-sublabel">Cole essa senha quando o agente pedir</div>
+                <div class="pv-pass-value" id="pv-pass-val">CASTREX2026</div>
+              </div>
+              <button class="pv-pass-copy" onclick="pvCopyPass(this)">Copiar senha</button>
+            </div>
+
+            <div class="pv-tip">
+              <div class="pv-tip-label">Dica desta aula</div>
+              <p>Quanto mais específica for a referência do Pinterest, melhor o resultado do PhotoScript. Evite imagens genéricas e busque o estilo exato que você quer vender.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- AULA 4 -->
+      <article class="lesson reveal">
+        <span class="lesson-number">04</span>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/3qLwd2OB1r4?rel=0&modestbranding=1&iv_load_policy=3&color=white" title="Aula 4 — Precificação e Portfólio" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="lesson-body">
+          <div class="pv-desc">
+            <div class="pv-kicker">Aula 04 · Módulo Ensaios com IA</div>
+            <div class="pv-h2">Precificação e Portfólio</div>
+            <div class="pv-rule"></div>
+
+            <p class="pv-p">Com os ensaios prontos, agora você precisa saber <strong>quanto cobrar</strong> e como apresentar seu trabalho de forma profissional para o cliente.</p>
+
+            <p class="pv-p">Nessa aula você vai usar o ChatGPT pra criar seus pacotes de venda e montar um slide de portfólio pronto pra mostrar. Não precisa saber design, não precisa de Canva. <strong>Dois prompts resolvem tudo</strong>.</p>
+
+            <ul class="pv-steps">
+              <li><span class="pv-num">01</span> Use o Prompt 1 pra gerar seus 3 pacotes com preços</li>
+              <li><span class="pv-num">02</span> Envie suas fotos e use o Prompt 2 pra criar o slide de portfólio</li>
+              <li><span class="pv-num">03</span> Salve o slide e deixe pronto pra enviar no WhatsApp ou direct</li>
+            </ul>
+
+            <div class="pv-divider"></div>
+
+            <div class="pv-kicker">Prompts desta aula</div>
+
+            <div class="pv-prompt-wrap">
+              <div class="pv-prompt-label">Prompt 1 · Criar os pacotes</div>
+              <div class="pv-prompt-box">
+                <p id="pv-text-1">Quero vender ensaio fotográficos feitos a partir de inteligência artificial e eu não sei quanto cobrar dos meus clientes por esse serviço, crie pra mim 3 pacotes diferentes para eu apresentar para eles. Lembrando que eu sou muito iniciante e eu quero cobrar bem barato pra vender mais rápido.</p>
+                <button class="pv-copy-btn" onclick="pvCopy('pv-text-1', this)">Copiar</button>
+              </div>
+            </div>
+
+            <div class="pv-prompt-wrap">
+              <div class="pv-prompt-label">Prompt 2 · Criar o slide de portfólio</div>
+              <div class="pv-prompt-box">
+                <p id="pv-text-2">Esse é o meu portfólio, crie um slide mostrando os meus pacotes para eu apresentar pro cliente</p>
+                <button class="pv-copy-btn" onclick="pvCopy('pv-text-2', this)">Copiar</button>
+              </div>
+            </div>
+
+            <div class="pv-tip">
+              <div class="pv-tip-label">Dica desta aula</div>
+              <p>No Prompt 2, envie as fotos do seu portfólio junto com o texto no mesmo chat. O ChatGPT vai usar as imagens pra montar o slide personalizado com o seu trabalho.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- AULA 5 -->
+      <article class="lesson reveal">
+        <span class="lesson-number">05</span>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/vyNO82qnnrA?rel=0&modestbranding=1&iv_load_policy=3&color=white" title="Aula 5 — Ganhando dinheiro na prática" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="lesson-body">
+          <div class="pv-desc">
+            <div class="pv-kicker">Aula 05 · Módulo Ensaios com IA</div>
+            <div class="pv-h2">Ganhando dinheiro na prática</div>
+            <div class="pv-rule"></div>
+
+            <p class="pv-p">Portfólio pronto, pacotes definidos. Agora é hora de <strong>ir atrás dos clientes</strong>. Essa é a aula que separa quem aprende de quem realmente fatura.</p>
+
+            <p class="pv-p">Você vai aprender a estratégia de prospecção orgânica no Instagram usando o <strong>gatilho da reciprocidade</strong>: primeiro você entrega valor de graça, depois oferece o serviço. Quem recebe algo sem pedir tende a querer retribuir. É assim que você converte sem precisar vender de forma invasiva.</p>
+
+            <div class="pv-highlight">
+              <div class="pv-highlight-label">Como funciona a estratégia</div>
+              <p>Você encontra um perfil do seu público-alvo no Instagram, gera <strong>uma foto de ensaio gratuita</strong> usando o que aprendeu nas aulas anteriores, manda no direct como presente e só então apresenta seus pacotes. A pessoa já viu o resultado, já recebeu valor. A venda fica muito mais fácil.</p>
+            </div>
+
+            <ul class="pv-steps">
+              <li><span class="pv-num">01</span> Use o prompt abaixo pra gerar seu script de abordagem personalizado</li>
+              <li><span class="pv-num">02</span> Encontre perfis do seu público no Instagram</li>
+              <li><span class="pv-num">03</span> Crie uma foto de ensaio gratuita para a pessoa usando o PhotoScript</li>
+              <li><span class="pv-num">04</span> Mande no direct com o script gerado e aguarde a resposta</li>
+              <li><span class="pv-num">05</span> Apresente seus pacotes quando a pessoa demonstrar interesse</li>
+            </ul>
+
+            <div class="pv-divider"></div>
+
+            <div class="pv-kicker">Prompt desta aula</div>
+
+            <div class="pv-prompt-wrap">
+              <div class="pv-prompt-label">Prompt · Gerar o script de prospecção</div>
+              <div class="pv-prompt-box">
+                <p id="pv-text-5">Quero vender ensaio fotográficos feitos a partir de inteligência artificial, já tenho meus pacotes e já sei quanto cobrar. Agora preciso conseguir clientes de forma orgânica e eficaz! A estratégia que eu desenvolvi é abordar potenciais clientes gerando valor pra eles, para ativar o gatilho de reciprocidade (basicamente eu quero dar uma foto do ensaio de forma 100% gratuita) e só depois oferecer os meus serviços. Crie um script de venda estratégico para eu fazer essas abordagens no direct do Instagram e conseguir clientes para o meu projeto. O meu público-alvo são mães/pais de pets (gatos e cachorros), crie um script personalizado pra esse tipo de público. Utilize gatilhos mentais e estratégias de copywriting</p>
+                <button class="pv-copy-btn" onclick="pvCopy('pv-text-5', this)">Copiar</button>
+              </div>
+            </div>
+
+            <div class="pv-tip">
+              <div class="pv-tip-label">Dica desta aula</div>
+              <p>O público-alvo do prompt de exemplo são tutores de pets, mas você pode trocar por qualquer nicho: gestantes, casais, famílias, corporativo. Basta adaptar a última linha do prompt e o ChatGPT gera um script novo pra cada público.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="section-divider"></div></div>
+
+<!-- ============== CTA ============== -->
+<section id="comecar">
+  <div class="container">
+    <div class="cta-block reveal">
+      <span class="ig-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Vem comigo no Instagram
+      </span>
+      <h2>Esse minicurso é só o aquecimento</h2>
+      <p>Lá no meu Instagram eu solto conteúdo todo dia te ensinando a ganhar dinheiro com IA na prática. Se essas aulas te abriram a cabeça, me segue lá que tem muito mais vindo.</p>
+      <a href="https://instagram.com/juliocastrex" target="_blank" rel="noopener" class="btn btn-primary btn-ig">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Seguir @juliocastrex
+      </a>
+      <span class="ig-glow"></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div class="logo">
+        <span class="logo-mark">
+          <img src="assets/logo.webp?v=2" alt="Ensaio Fotográfico com IA" />
+        </span>
+        <span class="logo-text">
+          <small>Minicurso</small>
+          <span>Do Zero aos R$ 3.000</span>
+        </span>
+      </div>
+      <small>© 2026 · Todos os direitos reservados.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Copy helpers for prompts & passwords
+  function pvCopy(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const text = el.innerText.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      const old = btn.innerText;
+      btn.classList.add('copied');
+      btn.innerText = '✓ Copiado';
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerText = old; }, 1800);
+    });
+  }
+  window.pvCopy = pvCopy;
+  window.pvCopy5 = pvCopy;
+  window.pvCopyPass = function(btn) {
+    const v = document.getElementById('pv-pass-val');
+    if (!v) return;
+    navigator.clipboard.writeText(v.innerText.trim()).then(() => {
+      const old = btn.innerText;
+      btn.classList.add('copied');
+      btn.innerText = '✓ Copiado';
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerText = old; }, 1800);
+    });
+  };
+
+  // Parallax orbs (subtle)
+  const orbs = document.querySelectorAll('.orb');
+  window.addEventListener('mousemove', (e) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    orbs.forEach((o, i) => {
+      const k = (i + 1) * 0.4;
+      o.style.transform = `translate(${x * k}px, ${y * k}px)`;
+    });
+  });
+</script>
+
+</body>
+</html>
